@@ -1,8 +1,5 @@
 (() => {
   const root = document.documentElement;
-  const themeButton = document.querySelector('.theme-toggle');
-  const themeIcon = document.querySelector('.theme-icon');
-  const themeLabel = document.querySelector('.theme-label');
   const portraitSource = document.querySelector('#portrait-source');
   const heroCanvas = document.querySelector('#portrait-canvas');
   const panel = document.querySelector('#portrait-panel');
@@ -21,18 +18,6 @@
   let pointer = { x: -10000, y: -10000 };
   let frame = 0;
   let shapes = new Map();
-
-  try {
-    const savedTheme = localStorage.getItem('am-theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
-  } catch (_) {}
-
-  function updateThemeButton() {
-    const isLight = root.dataset.theme === 'light';
-    themeButton.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
-    themeIcon.textContent = isLight ? '☾' : '☼';
-    themeLabel.textContent = isLight ? 'Dark mode' : 'Light mode';
-  }
 
   function showPreviewPanel() {
     const shouldShow = Boolean(activeMark) && (!heroVisible || touchLayout());
@@ -208,13 +193,6 @@
     animate();
   }
 
-  themeButton.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('am-theme', root.dataset.theme); } catch (_) {}
-    updateThemeButton();
-    animate();
-  });
-  updateThemeButton();
   document.querySelector('#year').textContent = new Date().getFullYear();
   if (portraitSource.complete && portraitSource.naturalWidth) rebuildPortrait();
   portraitSource.addEventListener('load', rebuildPortrait);
